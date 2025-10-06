@@ -37,7 +37,13 @@ def get_cheap_pizzas():
 
 print(get_cheap_pizzas())
 
+# 4. Create a function that writes a new pizza of your specification into the file
+def add_new_pizza(new_pizza):
+    with open('data/pizza.csv', 'a', newline='', encoding='utf-8') as csvfile:
+        writer = csv.writer(csvfile)
+        writer.writerow(new_pizza)
 
-
+pizza_hawaii = ['Hawaii', '£9.50', 'Cheese, tomato, ham, pineapple', '582kcal']
+add_new_pizza(pizza_hawaii)
 
 
