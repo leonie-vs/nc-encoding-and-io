@@ -11,7 +11,6 @@ print(cars)
 
 # 2. Create a function that returns a collection of all car makes (no repeats)
 def get_car_makes():
-    cars = get_car_dictionaries()
     car_makes = []
     for car_type in cars:
         car_makes.append(car_type['make'])
@@ -19,3 +18,17 @@ def get_car_makes():
 
 car_makes_list = get_car_makes()
 print(car_makes_list)
+
+# 3. Create a function that returns a list of cars under 20 years old (youngest to oldest)
+def get_cars_under_twenty_years():
+    cars_under_twenty = []
+    for car_type in cars:
+        if car_type['year'] > 2005:
+            cars_under_twenty.append(car_type)
+    sorted_list = sorted(cars_under_twenty, key=lambda x:x['year'], reverse=True)
+    return sorted_list
+
+new_cars = get_cars_under_twenty_years()
+print(new_cars)
+    
+
